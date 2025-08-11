@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://cg0ry8j242x3w"]
+
+[ext_resource type="Texture2D" uid="uid://bjihbicya4hfl" path="res://Shadow-Swap/Assets/slime_green.png" id="1_o2epw"]
+[ext_resource type="Script" uid="uid://dll415ja110at" path="res://Shadow-Swap/Scenes/laser.gd" id="1_tkw0j"]
+[ext_resource type="Script" uid="uid://d0rdj7uaj1d1h" path="res://Shadow-Swap/Scenes/trigger_zone.gd" id="3_n45uy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkw0j"]
+atlas = ExtResource("1_o2epw")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n45uy"]
+atlas = ExtResource("1_o2epw")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bqkdb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkw0j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n45uy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqkdb"]
+size = Vector2(20, 153)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n45uy"]
+size = Vector2(77, 150)
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_tkw0j")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = -1.5707
+sprite_frames = SubResource("SpriteFrames_bqkdb")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-181, 0.5)
+shape = SubResource("RectangleShape2D_bqkdb")
+
+[node name="AttackTimer" type="Timer" parent="."]
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="TriggerZone" type="Area2D" parent="."]
+script = ExtResource("3_n45uy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerZone"]
+position = Vector2(-26.5, 0)
+shape = SubResource("RectangleShape2D_n45uy")
+
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

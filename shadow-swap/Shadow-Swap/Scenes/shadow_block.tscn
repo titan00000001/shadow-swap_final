@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://dudn04gk2bqp0"]
+
+[ext_resource type="Texture2D" uid="uid://bq8or20ymai38" path="res://Shadow-Swap/Assets/world_tileset.png" id="1_qyw22"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qyw22"]
+atlas = ExtResource("1_qyw22")
+region = Rect2(96, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_meqee"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qyw22")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jgngi"]
+size = Vector2(16, 16)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_meqee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_jgngi")

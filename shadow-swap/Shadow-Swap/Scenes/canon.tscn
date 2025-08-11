@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://lq7ra5jol0gs"]
+
+[ext_resource type="Texture2D" uid="uid://cq802udcyhxwc" path="res://Shadow-Swap/Assets/slime_purple.png" id="1_cpul7"]
+[ext_resource type="Script" uid="uid://dvxutic0h4kt1" path="res://Shadow-Swap/Scenes/canon.gd" id="1_v7bq3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v7bq3"]
+size = Vector2(9, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7dttm"]
+atlas = ExtResource("1_cpul7")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7bq3"]
+atlas = ExtResource("1_cpul7")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ky3jo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7dttm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7bq3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}]
+
+[node name="Area2D" type="Area2D"]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_v7bq3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(7.5, 0)
+shape = SubResource("RectangleShape2D_v7bq3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = -1.57287
+sprite_frames = SubResource("SpriteFrames_ky3jo")
+frame_progress = 0.0767649
+
+[node name="Summon" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Summon" to="." method="_on_summon_timeout"]

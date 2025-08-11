@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://dcpv48hejssin"]
+
+[ext_resource type="Script" uid="uid://c13m5a86g683d" path="res://Shadow-Swap/Scenes/laser_light.gd" id="1_8b50g"]
+[ext_resource type="Texture2D" uid="uid://bq8or20ymai38" path="res://Shadow-Swap/Assets/world_tileset.png" id="1_dce62"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8b50g"]
+atlas = ExtResource("1_dce62")
+region = Rect2(16, 208, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i8u53"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8b50g")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ora3j"]
+size = Vector2(2054, 15)
+
+[node name="Area2D" type="Area2D"]
+position = Vector2(-833, -8)
+script = ExtResource("1_8b50g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-196.5, 4.5)
+scale = Vector2(128.562, 0.9375)
+sprite_frames = SubResource("SpriteFrames_i8u53")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-194, 4.5)
+shape = SubResource("RectangleShape2D_ora3j")
